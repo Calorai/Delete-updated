@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CalorAI – Delete Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0d0d0f;
+            --surface: #141417;
+            --surface-2: #1c1c21;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.14);
+            --text-primary: #f0eee8;
+            --text-secondary: rgba(240, 238, 232, 0.55);
+            --text-muted: rgba(240, 238, 232, 0.32);
+            --accent: #18c55a;
+            --accent-dim: rgba(24, 197, 90, 0.12);
+            --accent-border: rgba(24, 197, 90, 0.28);
+            --danger: #e5534b;
+            --danger-dim: rgba(229, 83, 75, 0.1);
+            --danger-border: rgba(229, 83, 75, 0.24);
+            --shadow: 0 32px 64px rgba(0, 0, 0, 0.6);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+            --font-mono: "Geist Mono", "SF Mono", monospace;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            padding: 24px 16px;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(circle at center, rgba(24, 197, 90, 0.07) 0%, transparent 70%);
+            top: -120px;
+            right: -100px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 440px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 36px;
+            box-shadow: var(--shadow);
+            animation: card-enter 0.7s var(--ease-out-expo) both;
+        }
+
+        @keyframes card-enter {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .wordmark {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 32px;
+            animation: fade-up 0.6s var(--ease-out-expo) 0.1s both;
+        }
+
+        .wordmark-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .wordmark-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .wordmark-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .state {
+            display: none;
+        }
+
+        .state.active {
+            display: block;
+        }
+
+        .loading-header {
+            margin-bottom: 24px;
+            animation: fade-up 0.6s var(--ease-out-expo) 0.15s both;
+        }
+
+        .loading-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .loading-title {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        .loading-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .phone-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin: 20px 0 28px;
+            animation: fade-up 0.6s var(--ease-out-expo) 0.25s both;
+        }
+
+        .phone-chip-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+            animation: dot-pulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes dot-pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .phone-chip-number {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: 0.04em;
+        }
+
+        .progress-track {
+            height: 2px;
+            background: var(--surface-2);
+            border-radius: 2px;
+            overflow: hidden;
+            animation: fade-up 0.6s var(--ease-out-expo) 0.3s both;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            border-radius: 2px;
+            animation: progress-animate 2.2s var(--ease-out-expo) 0.5s both;
+        }
+
+        @keyframes progress-animate {
+            0% {
+                width: 0%;
+            }
+
+            40% {
+                width: 60%;
+            }
+
+            100% {
+                width: 90%;
+            }
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            animation: fade-up 0.6s var(--ease-out-expo) 0.35s both;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .progress-pct {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent);
+        }
+
+        .confirm-header {
+            margin-bottom: 20px;
+        }
+
+        .confirm-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--danger);
+            margin-bottom: 8px;
+        }
+
+        .confirm-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+
+        .confirm-body {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 20px;
+        }
+
+        .confirm-phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 20px;
+        }
+
+        .confirm-phone-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        .confirm-phone-num {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--text-primary);
+            letter-spacing: 0.04em;
+        }
+
+        .consequences {
+            background: var(--danger-dim);
+            border: 1px solid var(--danger-border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            list-style: none;
+        }
+
+        .consequence-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            padding: 6px 0;
+        }
+
+        .consequence-item+.consequence-item {
+            border-top: 1px solid rgba(229, 83, 75, 0.1);
+        }
+
+        .consequence-icon {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            margin-top: 1px;
+            color: var(--danger);
+            opacity: 0.7;
+        }
+
+        .sub-warning {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: var(--surface-2);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .sub-warning-icon {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            color: var(--text-secondary);
+        }
+
+        .sub-warning span {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+            letter-spacing: -0.01em;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(229, 83, 75, 0.28);
+        }
+
+        .btn-danger:hover {
+            opacity: 0.9;
+            box-shadow: 0 6px 24px rgba(229, 83, 75, 0.38);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-strong);
+        }
+
+        .btn-ghost:hover {
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.24);
+            background: var(--surface-2);
+        }
+
+        .warning-icon-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .warning-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: var(--danger-dim);
+            border: 1px solid var(--danger-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: icon-in 0.5s var(--ease-out-expo) both;
+        }
+
+        .warning-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--danger);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @keyframes icon-in {
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .final-title {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .final-body {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .final-emphasis {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .success-icon-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .success-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: var(--accent-dim);
+            border: 1px solid var(--accent-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: icon-in 0.5s var(--ease-out-expo) both;
+        }
+
+        .success-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 40;
+            stroke-dashoffset: 40;
+            animation: checkmark-draw 0.5s var(--ease-out-expo) 0.35s forwards;
+        }
+
+        @keyframes checkmark-draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .success-title {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            animation: fade-up 0.5s var(--ease-out-expo) 0.2s both;
+        }
+
+        .success-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            animation: fade-up 0.5s var(--ease-out-expo) 0.3s both;
+        }
+
+        .error-icon-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .error-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: rgba(229, 83, 75, 0.08);
+            border: 1px solid var(--danger-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: icon-in 0.5s var(--ease-out-expo) both;
+        }
+
+        .error-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--danger);
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+        }
+
+        .error-title {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            text-align: center;
+            margin-bottom: 10px;
+            animation: fade-up 0.5s var(--ease-out-expo) 0.2s both;
+        }
+
+        .error-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            animation: fade-up 0.5s var(--ease-out-expo) 0.3s both;
+        }
+
+        .error-code {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-muted);
+            word-break: break-all;
+            animation: fade-up 0.5s var(--ease-out-expo) 0.4s both;
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 12px;
+            }
+
+            .card {
+                padding: 32px 24px;
+                border-radius: 16px;
+            }
+
+            .loading-title {
+                font-size: 22px;
+            }
+
+            .confirm-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="wordmark">
+            <div class="wordmark-icon"><img src="icon.png" alt="CalorAI" /></div>
+            <span class="wordmark-text">CalorAI</span>
+        </div>
+
+        <div id="loadingState" class="state">
+            <div class="loading-header">
+                <div class="loading-label" id="loadingLabel">Processing</div>
+                <h1 class="loading-title" id="loadingTitle">Deleting Account</h1>
+                <p class="loading-sub" id="loadingSub">We're processing your request to permanently delete your account
+                    data.</p>
+            </div>
+            <div class="phone-chip">
+                <div class="phone-chip-dot"></div><span class="phone-chip-number" id="loadingPhone">Loading…</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-label"><span class="progress-text" id="progressText">Please wait…</span><span
+                    class="progress-pct" id="progressPct">—</span></div>
+        </div>
+
+        <div id="confirmationState" class="state active">
+            <div class="confirm-header">
+                <div class="confirm-eyebrow" id="confirmEyebrow">Irreversible Action</div>
+                <h1 class="confirm-title" id="confirm-title">Delete Your Account?</h1>
+            </div>
+            <p class="confirm-body" id="confirm-body">You're about to permanently delete your CalorAI account. Once
+                deleted, this action cannot be reversed.</p>
+            <div class="confirm-phone">
+                <div>
+                    <div class="confirm-phone-label" id="confirm-phone-label">Account</div>
+                    <div class="confirm-phone-num" id="confirmPhoneNumber">—</div>
+                </div>
+            </div>
+            <ul class="consequences">
+                <li class="consequence-item"><svg class="consequence-icon" viewBox="0 0 16 16" fill="none"
+                        stroke="currentColor" stroke-width="1.5">
+                        <circle cx="8" cy="8" r="6.5" />
+                        <line x1="8" y1="5" x2="8" y2="8.5" />
+                        <circle cx="8" cy="11" r="0.5" fill="currentColor" />
+                    </svg><span id="c1">All your personal data will be permanently deleted</span></li>
+                <li class="consequence-item"><svg class="consequence-icon" viewBox="0 0 16 16" fill="none"
+                        stroke="currentColor" stroke-width="1.5">
+                        <circle cx="8" cy="8" r="6.5" />
+                        <line x1="8" y1="5" x2="8" y2="8.5" />
+                        <circle cx="8" cy="11" r="0.5" fill="currentColor" />
+                    </svg><span id="c2">Your meal history and nutrition logs will be removed</span></li>
+                <li class="consequence-item"><svg class="consequence-icon" viewBox="0 0 16 16" fill="none"
+                        stroke="currentColor" stroke-width="1.5">
+                        <circle cx="8" cy="8" r="6.5" />
+                        <line x1="8" y1="5" x2="8" y2="8.5" />
+                        <circle cx="8" cy="11" r="0.5" fill="currentColor" />
+                    </svg><span id="c3">Your preferences and settings will be lost</span></li>
+            </ul>
+
+            <div class="sub-warning">
+                <svg class="sub-warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span id="sub_warning">Please note: Deleting your account will not cancel any active subscriptions. You
+                    must cancel them through the App Store or Google Play.</span>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-danger" id="confirmDeleteBtn"><span id="confirmDeleteText">Yes, Delete My
+                        Account</span></button>
+                <button class="btn btn-ghost" id="cancelBtn"><span id="cancelText">Cancel</span></button>
+            </div>
+        </div>
+
+        <div id="finalWarningState" class="state">
+            <div class="warning-icon-wrap">
+                <div class="warning-icon"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    </svg></div>
+            </div>
+            <h1 class="final-title" id="final-title">Are You Absolutely Sure?</h1>
+            <p class="final-body" id="final-body">This is your last chance to keep your account.<br /><br /><span
+                    class="final-emphasis" id="final-emphasis">This action cannot be undone.</span></p>
+            <div class="btn-group">
+                <button class="btn btn-danger" id="finalDeleteBtn"><span id="finalDeleteText">Delete My
+                        Account</span></button>
+                <button class="btn btn-ghost" id="finalCancelBtn"><span id="finalCancelText">Cancel</span></button>
+            </div>
+        </div>
+
+        <div id="successState" class="state">
+            <div class="success-icon-wrap">
+                <div class="success-icon"><svg viewBox="0 0 22 22">
+                        <polyline points="3,11 8.5,16.5 19,5" />
+                    </svg></div>
+            </div>
+            <h1 class="success-title" id="success-title">Account Deleted Successfully</h1>
+            <p class="success-sub" id="success-sub">Your CalorAI account and data have been removed.</p>
+        </div>
+
+        <div id="errorState" class="state">
+            <div class="error-icon-wrap">
+                <div class="error-icon"><svg viewBox="0 0 22 22">
+                        <line x1="5" y1="5" x2="17" y2="17" />
+                        <line x1="17" y1="5" x2="5" y2="17" />
+                    </svg></div>
+            </div>
+            <h1 class="error-title" id="error-title">Deletion Failed</h1>
+            <div class="error-code" id="errorDetails"></div>
+        </div>
+    </div>
+
+    <script>
+        const i18n = {
+            en: { loadingLabel: "Processing", loadingTitle: "Deleting Account", loadingSub: "We're processing your request to permanently delete your account data.", please_wait: "Please wait…", confirmEyebrow: "Irreversible Action", confirm_title: "Delete Your Account?", confirm_body: "You're about to permanently delete your CalorAI account. Once deleted, this action cannot be reversed.", confirm_phone_label: "Account", c1: "All your personal data will be permanently deleted", c2: "Your meal history and nutrition logs will be removed", c3: "Your preferences and settings will be lost", sub_warning: "Please note: Deleting your account will not cancel any active subscriptions. You must cancel them through the App Store or Google Play.", confirmDeleteText: "Yes, Delete My Account", cancelText: "Cancel", final_title: "Are You Absolutely Sure?", final_body: "This is your last chance to keep your account.<br/><br/>", final_emphasis: "This action cannot be undone.", finalDeleteText: "Delete My Account", finalCancelText: "Cancel", success_title: "Account Deleted Successfully", success_sub: "Your CalorAI account and all associated data have been permanently removed.", error_title: "Deletion Failed" },
+            tr: { loadingLabel: "İşleniyor", loadingTitle: "Hesap Siliniyor", loadingSub: "Hesabınızın kalıcı olarak silinmesi isteğiniz işleniyor.", please_wait: "Lütfen bekleyin…", confirmEyebrow: "Geri Alınamaz İşlem", confirm_title: "Hesabınızı Silmek İstiyor Musunuz?", confirm_body: "CalorAI hesabınızı kalıcı olarak silmek üzeresiniz. Silindikten sonra bu işlem geri alınamaz.", confirm_phone_label: "Hesap", c1: "Tüm kişisel verileriniz kalıcı olarak silinecek", c2: "Öğün geçmişiniz ve beslenme kayıtlarınız kaldırılacak", c3: "Tercihleriniz ve ayarlarınız kaybolacak", sub_warning: "Lütfen dikkat: Hesabınızı silmek, aktif aboneliklerinizi iptal etmez. Aboneliklerinizi App Store veya Google Play üzerinden iptal etmelisiniz.", confirmDeleteText: "Evet, Hesabımı Sil", cancelText: "İptal Et", final_title: "Kesinlikle Emin Misiniz?", final_body: "Bu, hesabınızı tutmak için son şansınız.<br/><br/>", final_emphasis: "Bu işlem geri alınamaz.", finalDeleteText: "Hesabımı Sil", finalCancelText: "İptal Et", success_title: "Hesap Başarıyla Silindi", success_sub: "CalorAI hesabınız ve tüm verileriniz kaldırıldı.", error_title: "Silme İşlemi Başarısız" },
+            ar: { loadingLabel: "جارٍ المعالجة", loadingTitle: "حذف الحساب", loadingSub: "جارٍ معالجة طلبك لحذف بيانات حسابك نهائيًا.", please_wait: "يرجى الانتظار…", confirmEyebrow: "إجراء لا رجعة فيه", confirm_title: "هل تريد حذف حسابك؟", confirm_body: "أنت على وشك حذف حساب CalorAI الخاص بك نهائيًا.", confirm_phone_label: "الحساب", c1: "سيتم حذف جميع بياناتك الشخصية نهائيًا", c2: "سيتم إزالة سجل الوجبات", c3: "سيتم فقدان تفضيلاتك", sub_warning: "يرجى ملاحظة: حذف حسابك لن يؤدي إلى إلغاء أي اشتراكات نشطة. يجب عليك إلغاؤها من خلال App Store أو Google Play.", confirmDeleteText: "نعم، احذف حسابي", cancelText: "إلغاء", final_title: "هل أنت متأكد تمامًا؟", final_body: "هذه هي فرصتك الأخيرة.<br/><br/>", final_emphasis: "لا يمكن التراجع عن هذا الإجراء.", finalDeleteText: "حذف حسابي", finalCancelText: "إلغاء", success_title: "تم حذف الحساب بنجاح", success_sub: "تمت إزالة حساب CalorAI الخاص بك نهائيًا.", error_title: "فشل الحذف" }
+        };
+
+        const getLocale = () => new URLSearchParams(window.location.search).get("locale") || "en";
+        const getPhone = () => new URLSearchParams(window.location.search).get("phone") || "—";
+        const t = (k) => (i18n[getLocale()] || i18n.en)[k] || i18n.en[k];
+
+        const showState = (id) => {
+            document.querySelectorAll(".state").forEach(s => s.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+        };
+
+        const init = () => {
+            const locale = getLocale();
+            if (locale === "ar") document.documentElement.setAttribute("dir", "rtl");
+
+            document.getElementById("loadingLabel").textContent = t("loadingLabel");
+            document.getElementById("loadingTitle").textContent = t("loadingTitle");
+            document.getElementById("loadingSub").textContent = t("loadingSub");
+            document.getElementById("progressText").textContent = t("please_wait");
+            document.getElementById("confirmEyebrow").textContent = t("confirmEyebrow");
+            document.getElementById("confirm-title").textContent = t("confirm_title");
+            document.getElementById("confirm-body").textContent = t("confirm_body");
+            document.getElementById("confirm-phone-label").textContent = t("confirm_phone_label");
+            document.getElementById("c1").textContent = t("c1");
+            document.getElementById("c2").textContent = t("c2");
+            document.getElementById("c3").textContent = t("c3");
+
+            const subWarningEl = document.getElementById("sub_warning");
+            if (subWarningEl) subWarningEl.textContent = t("sub_warning");
+            document.getElementById("confirmDeleteText").textContent = t("confirmDeleteText");
+            document.getElementById("cancelText").textContent = t("cancelText");
+            document.getElementById("final-title").textContent = t("final_title");
+            document.getElementById("final-body").innerHTML = t("final_body") + `<span class="final-emphasis">${t("final_emphasis")}</span>`;
+            document.getElementById("finalDeleteText").textContent = t("finalDeleteText");
+            document.getElementById("finalCancelBtn").textContent = t("finalCancelText");
+            document.getElementById("success-title").textContent = t("success_title");
+            document.getElementById("success-sub").textContent = t("success_sub");
+            document.getElementById("error-title").textContent = t("error_title");
+
+            const phone = getPhone();
+            document.getElementById("confirmPhoneNumber").textContent = phone;
+            document.getElementById("loadingPhone").textContent = phone;
+
+            document.getElementById("confirmDeleteBtn").onclick = () => showState("finalWarningState");
+            document.getElementById("cancelBtn").onclick = () => window.ReactNativeWebView?.postMessage(JSON.stringify({ action: "close_modal" }));
+            document.getElementById("finalCancelBtn").onclick = () => showState("confirmationState");
+            document.getElementById("finalDeleteBtn").onclick = async () => {
+                showState("loadingState");
+                try {
+                    const res = await fetch("https://n8n.calorai.ai/webhook/delete-user-data", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ phone }),
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    showState("successState");
+                    setTimeout(() => window.ReactNativeWebView?.postMessage(JSON.stringify({ action: "account_deleted", phone })), 2000);
+                } catch (e) {
+                    showState("errorState");
+                    document.getElementById("errorDetails").textContent = e.message;
+                }
+            };
+        };
+        window.onload = init;
+    </script>
+</body>
+
+</html>
