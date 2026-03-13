@@ -341,29 +341,170 @@
             opacity: 0.7;
         }
 
+        /* ─── Subscription Warning Card ───────────────────────── */
         .sub-warning {
-            display: flex;
-            gap: 12px;
-            align-items: flex-start;
             background: var(--surface-2);
             border: 1px solid var(--border-strong);
             border-radius: 12px;
-            padding: 16px;
+            padding: 14px 16px;
             margin-bottom: 24px;
+        }
+
+        .sub-warning-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
         }
 
         .sub-warning-icon {
             flex-shrink: 0;
-            width: 18px;
-            height: 18px;
-            margin-top: 2px;
-            color: var(--text-secondary);
+            width: 15px;
+            height: 15px;
+            margin-top: 3px;
+            opacity: 0.5;
+            color: var(--text-primary);
         }
 
-        .sub-warning span {
+        .sub-warning-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .sub-warning-body {
             font-size: 13px;
             color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* ─── Cancelled / How-to-cancel State ────────────────── */
+        .cancelled-icon-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .cancelled-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: icon-in 0.5s var(--ease-out-expo) both;
+        }
+
+        .cancelled-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--text-secondary);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .cancelled-title {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            animation: fade-up 0.5s var(--ease-out-expo) 0.1s both;
+        }
+
+        .cancelled-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            animation: fade-up 0.5s var(--ease-out-expo) 0.15s both;
+        }
+
+        .cancel-steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+            animation: fade-up 0.5s var(--ease-out-expo) 0.2s both;
+        }
+
+        .cancel-step {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .cancel-step-num {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .cancel-step-content {
+            flex: 1;
+        }
+
+        .cancel-step-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+        }
+
+        .cancel-step-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
             line-height: 1.5;
+        }
+
+        .cancel-step-code {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            padding: 2px 7px;
+            color: var(--accent);
+            margin-top: 5px;
+        }
+
+        .cancel-step-link {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-border);
+            margin-top: 5px;
+        }
+
+        .cancel-step-link:hover {
+            border-bottom-color: var(--accent);
         }
 
         .btn-group {
@@ -688,14 +829,20 @@
             </ul>
 
             <div class="sub-warning">
-                <svg class="sub-warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="16" x2="12" y2="12"></line>
-                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                </svg>
-                <span id="sub_warning">Please note: Deleting your account will not cancel any active subscriptions. You
-                    must cancel them through the App Store or Google Play.</span>
+                <div class="sub-warning-row">
+                    <svg class="sub-warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <div>
+                        <div class="sub-warning-label" id="sub_warning_label">Subscription not affected</div>
+                        <div class="sub-warning-body" id="sub_warning">Deleting your account does not cancel your
+                            subscription. To cancel, send <strong>/cancel</strong> in the chatbot or manage it at
+                            calorai.ai.</div>
+                    </div>
+                </div>
             </div>
 
             <div class="btn-group">
@@ -715,11 +862,62 @@
             <h1 class="final-title" id="final-title">Are You Absolutely Sure?</h1>
             <p class="final-body" id="final-body">This is your last chance to keep your account.<br /><br /><span
                     class="final-emphasis" id="final-emphasis">This action cannot be undone.</span></p>
+
+            <div class="sub-warning" style="margin-bottom: 20px;">
+                <div class="sub-warning-row">
+                    <svg class="sub-warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <div>
+                        <div class="sub-warning-label" id="final_sub_warning_label">Subscription not affected</div>
+                        <div class="sub-warning-body" id="final_sub_warning">Deleting your account does not cancel your
+                            subscription. To cancel, send <strong>/cancel</strong> in the chatbot or manage it at
+                            calorai.ai.</div>
+                    </div>
+                </div>
+            </div>
+
             <div class="btn-group">
                 <button class="btn btn-danger" id="finalDeleteBtn"><span id="finalDeleteText">Delete My
                         Account</span></button>
                 <button class="btn btn-ghost" id="finalCancelBtn"><span id="finalCancelText">Cancel</span></button>
             </div>
+        </div>
+
+        <!-- ── Cancelled / How-to-cancel Subscription State ─── -->
+        <div id="cancelledState" class="state">
+            <div class="cancelled-icon-wrap">
+                <div class="cancelled-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4" />
+                        <circle cx="12" cy="12" r="9" />
+                    </svg>
+                </div>
+            </div>
+            <h1 class="cancelled-title" id="cancelled-title">Account Kept Safe</h1>
+            <p class="cancelled-sub" id="cancelled-sub">Want to cancel your subscription instead? Here's how:</p>
+            <ul class="cancel-steps">
+                <li class="cancel-step">
+                    <div class="cancel-step-num">1</div>
+                    <div class="cancel-step-content">
+                        <div class="cancel-step-title" id="step1-title">Via the CalorAI Chatbot</div>
+                        <div class="cancel-step-desc" id="step1-desc">Open the chat in the app and type:</div>
+                        <span class="cancel-step-code">/cancel</span>
+                    </div>
+                </li>
+                <li class="cancel-step">
+                    <div class="cancel-step-num">2</div>
+                    <div class="cancel-step-content">
+                        <div class="cancel-step-title" id="step2-title">Via the Website</div>
+                        <div class="cancel-step-desc" id="step2-desc">Log in to your account at:</div>
+                        <a class="cancel-step-link" href="https://calorai.ai" target="_blank">calorai.ai</a>
+                    </div>
+                </li>
+            </ul>
+            <button class="btn btn-ghost" id="doneBtn"><span id="doneText">Close</span></button>
         </div>
 
         <div id="successState" class="state">
@@ -746,9 +944,54 @@
 
     <script>
         const i18n = {
-            en: { loadingLabel: "Processing", loadingTitle: "Deleting Account", loadingSub: "We're processing your request to permanently delete your account data.", please_wait: "Please wait…", confirmEyebrow: "Irreversible Action", confirm_title: "Delete Your Account?", confirm_body: "You're about to permanently delete your CalorAI account. Once deleted, this action cannot be reversed.", confirm_phone_label: "Account", c1: "All your personal data will be permanently deleted", c2: "Your meal history and nutrition logs will be removed", c3: "Your preferences and settings will be lost", sub_warning: "Please note: Deleting your account will not cancel any active subscriptions. You must cancel them through the App Store or Google Play.", confirmDeleteText: "Yes, Delete My Account", cancelText: "Cancel", final_title: "Are You Absolutely Sure?", final_body: "This is your last chance to keep your account.<br/><br/>", final_emphasis: "This action cannot be undone.", finalDeleteText: "Delete My Account", finalCancelText: "Cancel", success_title: "Account Deleted Successfully", success_sub: "Your CalorAI account and all associated data have been permanently removed.", error_title: "Deletion Failed" },
-            tr: { loadingLabel: "İşleniyor", loadingTitle: "Hesap Siliniyor", loadingSub: "Hesabınızın kalıcı olarak silinmesi isteğiniz işleniyor.", please_wait: "Lütfen bekleyin…", confirmEyebrow: "Geri Alınamaz İşlem", confirm_title: "Hesabınızı Silmek İstiyor Musunuz?", confirm_body: "CalorAI hesabınızı kalıcı olarak silmek üzeresiniz. Silindikten sonra bu işlem geri alınamaz.", confirm_phone_label: "Hesap", c1: "Tüm kişisel verileriniz kalıcı olarak silinecek", c2: "Öğün geçmişiniz ve beslenme kayıtlarınız kaldırılacak", c3: "Tercihleriniz ve ayarlarınız kaybolacak", sub_warning: "Lütfen dikkat: Hesabınızı silmek, aktif aboneliklerinizi iptal etmez. Aboneliklerinizi App Store veya Google Play üzerinden iptal etmelisiniz.", confirmDeleteText: "Evet, Hesabımı Sil", cancelText: "İptal Et", final_title: "Kesinlikle Emin Misiniz?", final_body: "Bu, hesabınızı tutmak için son şansınız.<br/><br/>", final_emphasis: "Bu işlem geri alınamaz.", finalDeleteText: "Hesabımı Sil", finalCancelText: "İptal Et", success_title: "Hesap Başarıyla Silindi", success_sub: "CalorAI hesabınız ve tüm verileriniz kaldırıldı.", error_title: "Silme İşlemi Başarısız" },
-            ar: { loadingLabel: "جارٍ المعالجة", loadingTitle: "حذف الحساب", loadingSub: "جارٍ معالجة طلبك لحذف بيانات حسابك نهائيًا.", please_wait: "يرجى الانتظار…", confirmEyebrow: "إجراء لا رجعة فيه", confirm_title: "هل تريد حذف حسابك؟", confirm_body: "أنت على وشك حذف حساب CalorAI الخاص بك نهائيًا.", confirm_phone_label: "الحساب", c1: "سيتم حذف جميع بياناتك الشخصية نهائيًا", c2: "سيتم إزالة سجل الوجبات", c3: "سيتم فقدان تفضيلاتك", sub_warning: "يرجى ملاحظة: حذف حسابك لن يؤدي إلى إلغاء أي اشتراكات نشطة. يجب عليك إلغاؤها من خلال App Store أو Google Play.", confirmDeleteText: "نعم، احذف حسابي", cancelText: "إلغاء", final_title: "هل أنت متأكد تمامًا؟", final_body: "هذه هي فرصتك الأخيرة.<br/><br/>", final_emphasis: "لا يمكن التراجع عن هذا الإجراء.", finalDeleteText: "حذف حسابي", finalCancelText: "إلغاء", success_title: "تم حذف الحساب بنجاح", success_sub: "تمت إزالة حساب CalorAI الخاص بك نهائيًا.", error_title: "فشل الحذف" }
+            en: {
+                loadingLabel: "Processing", loadingTitle: "Deleting Account", loadingSub: "We're processing your request to permanently delete your account data.", please_wait: "Please wait…",
+                confirmEyebrow: "Irreversible Action", confirm_title: "Delete Your Account?", confirm_body: "You're about to permanently delete your CalorAI account. Once deleted, this action cannot be reversed.",
+                confirm_phone_label: "Account", c1: "All your personal data will be permanently deleted", c2: "Your meal history and nutrition logs will be removed", c3: "Your preferences and settings will be lost",
+                sub_warning_label: "Subscription not affected",
+                sub_warning: "Deleting your account does not cancel your subscription. To cancel, send /cancel in the chatbot or manage it at calorai.ai.",
+                confirmDeleteText: "Yes, Delete My Account", cancelText: "Cancel",
+                final_title: "Are You Absolutely Sure?", final_body: "This is your last chance to keep your account.<br/><br/>", final_emphasis: "This action cannot be undone.",
+                finalDeleteText: "Delete My Account", finalCancelText: "Cancel",
+                success_title: "Account Deleted Successfully", success_sub: "Your CalorAI account and all associated data have been permanently removed.",
+                error_title: "Deletion Failed",
+                cancelled_title: "Account Kept Safe", cancelled_sub: "Want to cancel your subscription instead? Here's how:",
+                step1_title: "Via the CalorAI Chatbot", step1_desc: "Open the chat in the app and type:",
+                step2_title: "Via the Website", step2_desc: "Log in to your account at:",
+                done_text: "Close"
+            },
+            tr: {
+                loadingLabel: "İşleniyor", loadingTitle: "Hesap Siliniyor", loadingSub: "Hesabınızın kalıcı olarak silinmesi isteğiniz işleniyor.", please_wait: "Lütfen bekleyin…",
+                confirmEyebrow: "Geri Alınamaz İşlem", confirm_title: "Hesabınızı Silmek İstiyor Musunuz?", confirm_body: "CalorAI hesabınızı kalıcı olarak silmek üzeresiniz. Silindikten sonra bu işlem geri alınamaz.",
+                confirm_phone_label: "Hesap", c1: "Tüm kişisel verileriniz kalıcı olarak silinecek", c2: "Öğün geçmişiniz ve beslenme kayıtlarınız kaldırılacak", c3: "Tercihleriniz ve ayarlarınız kaybolacak",
+                sub_warning_label: "Abonelik etkilenmez",
+                sub_warning: "Hesabınızı silmek aboneliğinizi iptal etmez. İptal etmek için sohbette /cancel yazın veya calorai.ai üzerinden yönetin.",
+                confirmDeleteText: "Evet, Hesabımı Sil", cancelText: "İptal Et",
+                final_title: "Kesinlikle Emin Misiniz?", final_body: "Bu, hesabınızı tutmak için son şansınız.<br/><br/>", final_emphasis: "Bu işlem geri alınamaz.",
+                finalDeleteText: "Hesabımı Sil", finalCancelText: "İptal Et",
+                success_title: "Hesap Başarıyla Silindi", success_sub: "CalorAI hesabınız ve tüm verileriniz kaldırıldı.",
+                error_title: "Silme İşlemi Başarısız",
+                cancelled_title: "Hesabınız Güvende", cancelled_sub: "Bunun yerine aboneliğinizi iptal etmek mi istiyorsunuz? İşte nasıl yapılır:",
+                step1_title: "CalorAI Sohbeti Üzerinden", step1_desc: "Uygulamada sohbeti açın ve şunu yazın:",
+                step2_title: "Web Sitesi Üzerinden", step2_desc: "Hesabınıza şu adresten giriş yapın:",
+                done_text: "Kapat"
+            },
+            ar: {
+                loadingLabel: "جارٍ المعالجة", loadingTitle: "حذف الحساب", loadingSub: "جارٍ معالجة طلبك لحذف بيانات حسابك نهائيًا.", please_wait: "يرجى الانتظار…",
+                confirmEyebrow: "إجراء لا رجعة فيه", confirm_title: "هل تريد حذف حسابك؟", confirm_body: "أنت على وشك حذف حساب CalorAI الخاص بك نهائيًا.",
+                confirm_phone_label: "الحساب", c1: "سيتم حذف جميع بياناتك الشخصية نهائيًا", c2: "سيتم إزالة سجل الوجبات", c3: "سيتم فقدان تفضيلاتك",
+                sub_warning_label: "الاشتراك غير متأثر",
+                sub_warning: "حذف حسابك لن يلغي اشتراكك. للإلغاء، أرسل /cancel في المحادثة أو أدر اشتراكك عبر calorai.ai.",
+                confirmDeleteText: "نعم، احذف حسابي", cancelText: "إلغاء",
+                final_title: "هل أنت متأكد تمامًا؟", final_body: "هذه هي فرصتك الأخيرة.<br/><br/>", final_emphasis: "لا يمكن التراجع عن هذا الإجراء.",
+                finalDeleteText: "حذف حسابي", finalCancelText: "إلغاء",
+                success_title: "تم حذف الحساب بنجاح", success_sub: "تمت إزالة حساب CalorAI الخاص بك نهائيًا.",
+                error_title: "فشل الحذف",
+                cancelled_title: "حسابك بأمان", cancelled_sub: "هل تريد إلغاء اشتراكك بدلاً من ذلك؟ إليك الطريقة:",
+                step1_title: "عبر محادثة CalorAI", step1_desc: "افتح المحادثة في التطبيق واكتب:",
+                step2_title: "عبر الموقع", step2_desc: "سجّل الدخول إلى حسابك على:",
+                done_text: "إغلاق"
+            }
         };
 
         const getLocale = () => new URLSearchParams(window.location.search).get("locale") || "en";
@@ -776,8 +1019,14 @@
             document.getElementById("c2").textContent = t("c2");
             document.getElementById("c3").textContent = t("c3");
 
-            const subWarningEl = document.getElementById("sub_warning");
-            if (subWarningEl) subWarningEl.textContent = t("sub_warning");
+            // Subscription warning — both screens share the same translated text
+            const subWarnLabel = t("sub_warning_label");
+            const subWarnBody = t("sub_warning");
+            const el1l = document.getElementById("sub_warning_label"); if (el1l) el1l.textContent = subWarnLabel;
+            const el1b = document.getElementById("sub_warning"); if (el1b) el1b.textContent = subWarnBody;
+            const el2l = document.getElementById("final_sub_warning_label"); if (el2l) el2l.textContent = subWarnLabel;
+            const el2b = document.getElementById("final_sub_warning"); if (el2b) el2b.textContent = subWarnBody;
+
             document.getElementById("confirmDeleteText").textContent = t("confirmDeleteText");
             document.getElementById("cancelText").textContent = t("cancelText");
             document.getElementById("final-title").textContent = t("final_title");
@@ -788,13 +1037,24 @@
             document.getElementById("success-sub").textContent = t("success_sub");
             document.getElementById("error-title").textContent = t("error_title");
 
+            // Cancelled state translations
+            document.getElementById("cancelled-title").textContent = t("cancelled_title");
+            document.getElementById("cancelled-sub").textContent = t("cancelled_sub");
+            document.getElementById("step1-title").textContent = t("step1_title");
+            document.getElementById("step1-desc").textContent = t("step1_desc");
+            document.getElementById("step2-title").textContent = t("step2_title");
+            document.getElementById("step2-desc").textContent = t("step2_desc");
+            document.getElementById("doneText").textContent = t("done_text");
+
             const phone = getPhone();
             document.getElementById("confirmPhoneNumber").textContent = phone;
             document.getElementById("loadingPhone").textContent = phone;
 
             document.getElementById("confirmDeleteBtn").onclick = () => showState("finalWarningState");
-            document.getElementById("cancelBtn").onclick = () => window.ReactNativeWebView?.postMessage(JSON.stringify({ action: "close_modal" }));
-            document.getElementById("finalCancelBtn").onclick = () => showState("confirmationState");
+            // Cancel → show how-to-cancel subscription info instead of immediately closing
+            document.getElementById("cancelBtn").onclick = () => showState("cancelledState");
+            document.getElementById("finalCancelBtn").onclick = () => showState("cancelledState");
+            document.getElementById("doneBtn").onclick = () => window.ReactNativeWebView?.postMessage(JSON.stringify({ action: "close_modal" }));
             document.getElementById("finalDeleteBtn").onclick = async () => {
                 showState("loadingState");
                 try {
